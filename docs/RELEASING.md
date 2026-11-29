@@ -1,11 +1,11 @@
 # Publication et maintenance
 
-Version courante : **0.1.0**, RimWorld **1.7**.
+Version courante : **0.1.1**, RimWorld **1.7**.
 Dépôt GitHub : https://github.com/Diablood/Headgear-Rules.
 Item Workshop : [3848126655](https://steamcommunity.com/sharedfiles/filedetails/?id=3848126655),
 **privé** à la demande de l'utilisateur. Conserver cet item pour les mises à jour.
-La finalisation GitHub comprend le premier commit et le push ; pas de tag ni
-GitHub Release, et aucun changement de visibilité Steam.
+Le correctif 0.1.1 comprend commit, push et tag `v0.1.1`, autorisés par
+l'utilisateur. Le tag déclenche la GitHub Release ; la visibilité Steam reste privée.
 
 ## Livrables
 
@@ -37,7 +37,7 @@ Export Windows reproductible : `./tools/export-preview.ps1`.
 
 ## Paquet et déploiement
 
-ZIP : `artifacts/HeadgearRules-v0.1.0.zip`.
+ZIP : `artifacts/HeadgearRules-v0.1.1.zip`.
 Dossier décompressé : `artifacts/staging/HeadgearRules`.
 Les sources, tests, artwork, paramètres personnels et DLL du jeu/Harmony sont exclus.
 L'archive exclut aussi PublishedFileId pour les nouvelles installations.
@@ -56,5 +56,6 @@ Ne pas pousser de tag pour une simple sauvegarde du dépôt.
 Pour Steam, utiliser l'outil du jeu et l'item existant 3848126655. Sa visibilité
 reste privée tant que l'utilisateur ne demande pas son changement. Après un
 upload autorisé, vérifier la page, l'image, la dépendance Harmony et les fichiers
-téléchargés. Les essais nage/rampant/cadavres/statues sont reportés après sortie
-par décision utilisateur et ne sont pas présentés comme validés.
+téléchargés. Les essais rampant/cadavres/statues sont reportés après sortie
+par décision utilisateur et ne sont pas présentés comme validés. Le bain, la nage
+et le masquage du casque dans l'add-on Preview sont confirmés OK en jeu.

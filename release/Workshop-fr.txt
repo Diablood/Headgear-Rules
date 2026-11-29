@@ -31,4 +31,4 @@ Réglages : Options → Paramètres des mods → Headgear Rules.
 
 [h2]Compatibilité[/h2]
 Les accessoires utilisant le rendu standard sont reconnus automatiquement. Les mods remplaçant le rendu des pions ou les règles de visibilité peuvent entrer en conflit.
-Les essais spécifiques nage, rampant, cadavres et statues sont prévus après la première publication.
+Les essais spécifiques rampant, cadavres et statues sont prévus après la première publication.

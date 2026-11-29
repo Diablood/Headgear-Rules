@@ -33,6 +33,47 @@ de toutes les priorités ou des transitions de contexte.
 
 ## Vérifications automatisées
 
+### Correctif bain et masquage dans l'aperçu
+
+Préparation de la version **0.1.1**, tag **v0.1.1** : reconstruction forcée réussie
+sans avertissement ni erreur, 65 assertions de logique et 65 d'intégration,
+validation avec version attendue et paquet ZIP réussis. SHA-256 de la DLL :
+`444BD498400E1FF8976C72BFBF47B74261399925529E7DC8327954010806D308`.
+La reconstruction change les métadonnées de version ; le code du correctif
+reste celui confirmé en jeu pour le bain, la nage et l'aperçu.
+
+Build Release sans avertissement ni erreur, validation des fichiers réussie,
+65 assertions de logique et 65 d'intégration réussies. Les 18 nouvelles assertions
+exercent le vrai `PawnRenderTree.AdjustParms` patché : `Headgear` absent, `Clothes`
+absent ou les deux absents, sur carte et en portrait. Chaque cas compare le rendu
+avec règles au vanilla sans règles, conserve les restrictions de l'appelant et
+vérifie la reprise de la règle après réactivation des indicateurs.
+
+Le code installé de Dubs Bad Hygiene retire ces deux indicateurs dans son patch
+de `PawnRenderer.GetDrawParms` pendant le lavage. L'add-on Preview transmet ses
+boutons via `renderHeadgear` et `renderClothes`. La nage du jeu retire aussi les
+deux indicateurs. Ces vérifications de code et tests ne valident pas le rendu
+graphique en jeu.
+
+Retour utilisateur après déploiement : « Test, bain et add-on OK ». Le bain Dubs
+Bad Hygiene et le masquage du casque dans l'add-on Preview sont validés en jeu.
+Retour utilisateur complémentaire : « nage OK » ; la nage est également validée en jeu.
+Ce retour ne confirme pas séparément chaque combinaison de boutons ou transition.
+
+Parcours de référence (bain, add-on et nage confirmés ; contrôle Au lit après
+correctif restant à vérifier séparément) :
+
+1. Avec une règle masquant cheveux/barbe, entrer dans un bain Dubs Bad Hygiene,
+   puis en sortir : vanilla pendant le bain, règle réappliquée après.
+2. Refaire le parcours en nageant, puis en revenant sur terre.
+3. Dans l'add-on Preview, masquer seulement le casque puis tous les vêtements :
+   rendu vanilla dans l'aperçu et règles toujours actives sur la carte. Réafficher
+   l'équipement et vérifier la reprise immédiate des règles dans l'aperçu.
+4. Vérifier une règle Au lit qui affiche le casque : comportement conservé.
+
+L'add-on avait été retiré lors d'essais antérieurs ; le retour ci-dessus confirme
+son essai avec le correctif.
+
 Finalisation GitHub : build Release forcé sans avertissement ni erreur, validation
 du PublishedFileId/preview et packaging réussis ; 65 assertions de logique et
 47 assertions d'intégration sans fichier personnel réussies. Le build désactive
@@ -115,14 +156,20 @@ deux ordres, retour vanilla et redémarrage OK. Les compléments ci-dessous rest
 
 ## Compléments avant publication
 
-- Au lit, cheveux et barbe visibles avec certains chapeaux masqués et d'autres visibles.
+- Au lit avec deux équipements de tête : autres équipements masqués et lunettes
+  visibles, confirmé OK par l'utilisateur après ajout d'une règle Au lit ciblant
+  les lunettes avec Chapeau décoché. Sans règle pour les lunettes, leur masquage
+  au lit était le repli vanilla attendu ; aucun correctif nécessaire.
+- Au lit, cheveux et barbe visibles avec certains chapeaux masqués et d'autres
+  visibles : la combinaison précise cheveux/barbe reste à confirmer séparément.
 - Préférence du jeu « chapeaux uniquement sur la carte » et rendu de l'add-on.
 
-Version 0.1.0 conservée. Item Workshop 3848126655 créé par l'utilisateur, maintenu privé. Finalisation GitHub autorisée sans tag ni GitHub Release.
+La passe initiale conservait la version 0.1.0 sans tag. Depuis, l'utilisateur a
+autorisé le passage à 0.1.1 et le tag v0.1.1 ; l'item Workshop 3848126655 reste privé.
 
 ## Cas reportés après publication à la demande de l'utilisateur
 
-Nage, pion rampant, cadavres et statues seront testés en conditions réelles après
+Pion rampant, cadavres et statues seront testés en conditions réelles après
 publication. L'utilisateur les considère comme secondaires et accepte de les
 reporter : ils ne bloquent pas la publication. Leur statut reste **non testé**,
 sans déclaration de compatibilité ou de validation pour ces cas.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 — 29 novembre 2026
+
+- Retour au vanilla quand le rendu désactive vêtements ou casque : bains Dubs
+  Bad Hygiene, nage et masquage temporaire dans l'add-on Preview. Les règles
+  reprennent à la réapparition de l'équipement ; les règles Au lit sont conservées.
+- Bain, nage et aperçu confirmés en jeu ; 18 assertions de régression ajoutées.
+
 ## 0.1.0 — développement initial
 
 - Base RimWorld Mod Starter 1.7, identité Headgear Rules et dépendance Harmony.

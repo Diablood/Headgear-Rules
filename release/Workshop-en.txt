@@ -31,4 +31,4 @@ Settings: Options → Mod settings → Headgear Rules.
 
 [h2]Compatibility[/h2]
 Items using the standard rendering system are detected automatically. Mods replacing pawn rendering or visibility rules may conflict.
-Specific swimming, crawling, corpse and statue tests are planned after the first publication.
+Specific crawling, corpse and statue tests are planned after the first publication.

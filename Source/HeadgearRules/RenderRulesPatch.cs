@@ -6,6 +6,11 @@ namespace HeadgearRules
 {
     internal static class GearRendering
     {
+        // Bathing, swimming and preview controls can suppress worn gear for this draw only.
+        // Bed hiding is deliberately handled separately so bed rules remain applicable.
+        internal static bool RulesAllowed(PawnDrawParms parms) => !parms.Statue &&
+            parms.flags.FlagSet(PawnRenderFlags.Clothes) && parms.flags.FlagSet(PawnRenderFlags.Headgear);
+
         internal static AppearanceRule RuleFor(Pawn pawn, ThingDef def)
         {
             if (pawn?.RaceProps.Humanlike != true || !HeadgearCatalog.Includes(def)) return null;
@@ -53,7 +58,7 @@ namespace HeadgearRules
         {
             var pawn = parms.pawn;
             var rules = HeadgearRulesMod.Settings?.OrderedRules;
-            if (pawn?.RaceProps.Humanlike != true || pawn.apparel == null || rules == null || rules.Count == 0 || parms.Statue) return;
+            if (!GearRendering.RulesAllowed(parms) || pawn?.RaceProps.Humanlike != true || pawn.apparel == null || rules == null || rules.Count == 0) return;
             bool inBed = pawn.InBed(), drafted = pawn.Drafted;
             int winner = int.MaxValue;
             foreach (var item in pawn.apparel.WornApparel)
@@ -88,7 +93,7 @@ namespace HeadgearRules
     {
         private static bool Prefix(PawnRenderNode node, PawnDrawParms parms, ref bool __result)
         {
-            if (parms.Statue || node.apparel == null || GearRendering.RuleFor(parms.pawn, node.apparel.def)?.HideHat != true) return true;
+            if (!GearRendering.RulesAllowed(parms) || node.apparel == null || GearRendering.RuleFor(parms.pawn, node.apparel.def)?.HideHat != true) return true;
             __result = false;
             return false;
         }
@@ -99,7 +104,7 @@ namespace HeadgearRules
     {
         private static void Prefix(PawnRenderNode n, ref PawnDrawParms parms)
         {
-            if (parms.Statue || n.apparel == null) return;
+            if (!GearRendering.RulesAllowed(parms) || n.apparel == null) return;
             var rule = GearRendering.RuleFor(parms.pawn, n.apparel.def);
             if (rule != null && !rule.HideHat) parms.bed = null;
         }

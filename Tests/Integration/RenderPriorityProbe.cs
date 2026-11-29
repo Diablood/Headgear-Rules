@@ -47,9 +47,11 @@ internal static class RenderPriorityProbe
         typeof(HeadgearRulesMod).GetField("<Settings>k__BackingField", hiddenStatic).SetValue(null, settings);
         var tree = new PawnRenderTree(pawn);
         var adjust = typeof(PawnRenderTree).GetMethod("AdjustParms", BindingFlags.Instance | BindingFlags.NonPublic);
-        ulong Flags()
+        ulong Flags(PawnRenderFlags? flags = null, ulong skipFlags = 0)
         {
             var draw = PawnDrawParms.Default; draw.pawn = pawn;
+            if (flags.HasValue) draw.flags = flags.Value;
+            draw.skipFlags = skipFlags;
             var args = new object[] { draw };
             adjust.Invoke(tree, args);
             return ((PawnDrawParms)args[0]).skipFlags;
@@ -61,6 +63,24 @@ internal static class RenderPriorityProbe
         Check(Flags() == 2UL, "Moving the second drafted rule to the top changes the actual render flags to beard only");
         settings.OrderedRules.Reverse();
         Check(Flags() == 1UL, "Moving it back restores the actual hair flags");
+        var normalFlags = PawnDrawParms.Default.flags;
+        foreach (var suppressed in new[] { PawnRenderFlags.Headgear, PawnRenderFlags.Clothes,
+            PawnRenderFlags.Headgear | PawnRenderFlags.Clothes })
+        {
+            foreach (bool portrait in new[] { false, true })
+            {
+                var flags = (normalFlags & ~suppressed) | (portrait ? PawnRenderFlags.Portrait : PawnRenderFlags.None);
+                var savedRules = new List<AppearanceRule>(settings.OrderedRules);
+                settings.OrderedRules.Clear();
+                ulong vanilla = Flags(flags, 4UL);
+                settings.OrderedRules.AddRange(savedRules);
+                Check(Flags(flags, 4UL) == vanilla, "Suppressed gear preserves vanilla and caller flags, map or portrait: " + suppressed);
+                settings.OrderedRules.Reverse();
+                Check(Flags(flags, 4UL) == vanilla, "Suppressed gear also bypasses a hide-hat/beard rule: " + suppressed);
+                settings.OrderedRules.Reverse();
+                Check(Flags() == 1UL, "Restoring gear immediately reapplies the hair rule after " + suppressed);
+            }
+        }
         typeof(Pawn_DraftController).GetField("draftedInt", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(pawn.drafter, false);
         settings.OrderedRules.Reverse();
         Check(Flags() == 1UL, "Undrafted pawn ignores both drafted rules and keeps vanilla hair hiding");
