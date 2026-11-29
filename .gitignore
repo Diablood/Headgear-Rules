@@ -1,0 +1,26 @@
+# Build intermediates
+Source/**/bin/
+Source/**/obj/
+Tests/bin/
+Tests/obj/
+Tests/**/bin/
+Tests/**/obj/
+*.user
+*.suo
+.vs/
+.idea/
+
+# Generated packages and local deployment settings
+artifacts/
+local.settings.ps1
+
+# Debug symbols are not shipped by default.
+1.7/Assemblies/*.pdb
+
+# About/PublishedFileId.txt is versioned: it identifies this mod's Workshop item.
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+
+.work/

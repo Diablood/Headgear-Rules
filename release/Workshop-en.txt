@@ -1,0 +1,34 @@
+[h1]Headgear Rules[/h1]
+Choose when your pawns show their hair, beards and headgear, without changing their worn equipment or its stats.
+
+[h2]Simple rules, in your order[/h2]
+On the left, choose a situation and check what to hide: hair, beard or hat. On the right, select the affected equipment.
+
+[list]
+[*]In bed: rules while resting in a bed.
+[*]Drafted: rules while drafted and out of bed.
+[*]Default: a general rule that applies in every situation.
+[*]The first matching rule from the top wins.
+[*]No matching rule: normal game behavior.
+[/list]
+Place specific rules above Default to give them priority. A rule with no hats selected remains inactive.
+
+[h2]Example[/h2]
+In bed, show hair and beards while hiding selected helmets. Keep other hats visible with another rule. Equipment remains worn and keeps its effects.
+
+[h2]Features[/h2]
+[list]
+[*]Independent visibility choices for all hairstyles and beards.
+[*]Multiple items per rule, search and bulk selection.
+[*]Add, delete and reorder rules.
+[*]Settings persist between sessions.
+[*]English and French interface.
+[/list]
+
+[h2]Installation[/h2]
+Requires RimWorld 1.7 and Harmony. No DLC, Nice Inventory Tab or add-on required.
+Settings: Options → Mod settings → Headgear Rules.
+
+[h2]Compatibility[/h2]
+Items using the standard rendering system are detected automatically. Mods replacing pawn rendering or visibility rules may conflict.
+Specific swimming, crawling, corpse and statue tests are planned after the first publication.

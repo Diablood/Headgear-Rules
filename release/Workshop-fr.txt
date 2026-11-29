@@ -1,0 +1,34 @@
+[h1]Headgear Rules[/h1]
+Choisissez quand afficher les cheveux, la barbe et les couvre-chefs de vos pions, sans modifier leurs équipements ni leurs statistiques.
+
+[h2]Des règles simples, dans votre ordre[/h2]
+À gauche, choisissez la situation et cochez ce que vous souhaitez masquer : cheveux, barbe, chapeau. À droite, sélectionnez les équipements concernés.
+
+[list]
+[*]Au lit : règles pendant le repos dans un lit.
+[*]Mobilisé : règles lorsque le pion est mobilisé, hors du lit.
+[*]Défaut : règle générale, applicable dans toutes les situations.
+[*]La première règle applicable en partant du haut gagne.
+[*]Sans règle applicable : comportement du jeu.
+[/list]
+Placez vos règles particulières au-dessus de Défaut pour leur donner la priorité. Une règle sans chapeau sélectionné reste inactive.
+
+[h2]Exemple[/h2]
+Au lit, affichez les cheveux et la barbe tout en masquant certains casques. Gardez d'autres chapeaux visibles avec une autre règle. Les équipements restent portés et conservent leurs effets.
+
+[h2]Fonctions[/h2]
+[list]
+[*]Masquages indépendants, pour toutes les coiffures et barbes.
+[*]Plusieurs équipements par règle, recherche et sélection groupée.
+[*]Ajout, suppression et déplacement des règles.
+[*]Réglages enregistrés entre les sessions.
+[*]Interface française et anglaise.
+[/list]
+
+[h2]Installation[/h2]
+RimWorld 1.7 et Harmony requis. Aucun DLC, Nice Inventory Tab ou add-on nécessaire.
+Réglages : Options → Paramètres des mods → Headgear Rules.
+
+[h2]Compatibilité[/h2]
+Les accessoires utilisant le rendu standard sont reconnus automatiquement. Les mods remplaçant le rendu des pions ou les règles de visibilité peuvent entrer en conflit.
+Les essais spécifiques nage, rampant, cadavres et statues sont prévus après la première publication.

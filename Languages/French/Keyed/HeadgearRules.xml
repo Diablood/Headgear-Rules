@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HR_SettingsCategory>Headgear Rules</HR_SettingsCategory>
+  <HR_Description>Les règles du haut sont prioritaires. Cochez ce qui doit être masqué à gauche, puis les chapeaux concernés à droite. Sans règle applicable : réglage du jeu.</HR_Description>
+  <HR_Rules>Règles — priorité du haut vers le bas</HR_Rules>
+  <HR_Hats>Chapeaux de la règle sélectionnée</HR_Hats>
+  <HR_NoHatsSelected>Aucun chapeau sélectionné</HR_NoHatsSelected>
+  <HR_NoHatsSelectedHelp>Cette règle est inactive tant qu'aucun chapeau n'est coché. Cochez les équipements concernés ci-dessous ou utilisez Tout cocher.</HR_NoHatsSelectedHelp>
+  <HR_AddRule>Ajouter une règle</HR_AddRule>
+  <HR_NoRules>Ajoutez une règle, choisissez sa situation et les éléments à masquer.</HR_NoRules>
+  <HR_SelectRule>Sélectionnez ou ajoutez une règle à gauche.</HR_SelectRule>
+  <HR_OrderHelp>↑ Monter la priorité ; ↓ la descendre ; × supprimer la règle.</HR_OrderHelp>
+  <HR_State_Bed>Au lit</HR_State_Bed>
+  <HR_State_Drafted>Mobilisé</HR_State_Drafted>
+  <HR_State_Normal>Défaut</HR_State_Normal>
+  <HR_DefaultHelp>S'applique à toutes les situations. Les règles placées plus haut restent prioritaires. Sans règle applicable à ce chapeau : comportement du jeu.</HR_DefaultHelp>
+  <HR_Hair>Cheveux</HR_Hair>
+  <HR_Beard>Barbe</HR_Beard>
+  <HR_Hat>Chapeau</HR_Hat>
+  <HR_HideHair>Masquer les cheveux</HR_HideHair>
+  <HR_HideBeard>Masquer la barbe</HR_HideBeard>
+  <HR_HideHat>Masquer le chapeau</HR_HideHat>
+  <HR_Search>Rechercher un chapeau par nom</HR_Search>
+  <HR_SelectFiltered>Tout cocher</HR_SelectFiltered>
+  <HR_ClearFiltered>Tout décocher</HR_ClearFiltered>
+  <HR_EnableVerboseLogging>Activer les logs détaillés</HR_EnableVerboseLogging>
+</LanguageData>

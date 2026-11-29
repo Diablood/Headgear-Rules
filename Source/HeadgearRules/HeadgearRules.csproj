@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <Nullable>disable</Nullable>
+        <AssemblyName>HeadgearRules</AssemblyName>
+        <RootNamespace>HeadgearRules</RootNamespace>
+        <Version>0.1.0</Version>
+        <AssemblyVersion>0.1.0.0</AssemblyVersion>
+        <FileVersion>0.1.0.0</FileVersion>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+        <GenerateDependencyFile>false</GenerateDependencyFile>
+        <Deterministic>true</Deterministic>
+        <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+        <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+        <EnableSourceLink>false</EnableSourceLink>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+        <NuGetAudit>false</NuGetAudit>
+        <OutputPath>..\..\1.7\Assemblies\</OutputPath>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <RimWorldManagedDir Condition="'$(RimWorldManagedDir)' == ''">D:\SteamLibrary\steamapps\common\RimWorld</RimWorldManagedDir>
+        <HarmonyPath Condition="'$(HarmonyPath)' == ''">$(RimWorldManagedDir)\..\..\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HarmonyPath>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="0Harmony">
+            <HintPath>$(HarmonyPath)</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="Assembly-CSharp">
+            <HintPath>$(RimWorldManagedDir)\Assembly-CSharp.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="UnityStubs">
+            <HintPath>$(RimWorldManagedDir)\UnityStubs.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+    </ItemGroup>
+</Project>

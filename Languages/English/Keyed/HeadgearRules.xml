@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <HR_SettingsCategory>Headgear Rules</HR_SettingsCategory>
+  <HR_Description>Top rules have priority. Check what to hide on the left, then the affected hats on the right. No matching rule: game default.</HR_Description>
+  <HR_Rules>Rules — highest priority first</HR_Rules>
+  <HR_Hats>Hats for the selected rule</HR_Hats>
+  <HR_NoHatsSelected>No hats selected</HR_NoHatsSelected>
+  <HR_NoHatsSelectedHelp>This rule is inactive until at least one hat is checked. Check the affected items below or use Check all.</HR_NoHatsSelectedHelp>
+  <HR_AddRule>Add rule</HR_AddRule>
+  <HR_NoRules>Add a rule, choose its state and what to hide.</HR_NoRules>
+  <HR_SelectRule>Select or add a rule on the left.</HR_SelectRule>
+  <HR_OrderHelp>↑ Raise priority; ↓ lower priority; × delete rule.</HR_OrderHelp>
+  <HR_State_Bed>In bed</HR_State_Bed>
+  <HR_State_Drafted>Drafted</HR_State_Drafted>
+  <HR_State_Normal>Default</HR_State_Normal>
+  <HR_DefaultHelp>Applies in every situation. Rules placed above it still take priority. No matching rule for this hat: game behavior.</HR_DefaultHelp>
+  <HR_Hair>Hair</HR_Hair>
+  <HR_Beard>Beard</HR_Beard>
+  <HR_Hat>Hat</HR_Hat>
+  <HR_HideHair>Hide hair</HR_HideHair>
+  <HR_HideBeard>Hide beard</HR_HideBeard>
+  <HR_HideHat>Hide hat</HR_HideHat>
+  <HR_Search>Search hats by name</HR_Search>
+  <HR_SelectFiltered>Check all</HR_SelectFiltered>
+  <HR_ClearFiltered>Uncheck all</HR_ClearFiltered>
+  <HR_EnableVerboseLogging>Enable detailed logging</HR_EnableVerboseLogging>
+</LanguageData>

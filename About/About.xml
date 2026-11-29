@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Headgear Rules</name>
+  <author>Diablood</author>
+  <packageId>diablood.headgearrules</packageId>
+  <modVersion>0.1.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <url>https://github.com/Diablood/Headgear-Rules</url>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description>Control hair, beard and headgear visibility with simple ordered rules.
+
+Choose a situation (in bed, drafted or Default), check what to hide, then select the affected hats and helmets. Default applies in every situation; place specific rules above it to give them priority. The first matching rule wins. Without a matching rule, the game's behavior is preserved.
+
+Example: show hair and beards in bed while hiding selected helmets. Other hats can remain visible. Equipment stays worn and its stats do not change.
+
+Settings: Options &gt; Mod settings &gt; Headgear Rules. English and French included.
+Requires RimWorld 1.7 and Harmony. No DLC or inventory add-on required.
+
+Mods replacing pawn rendering or visibility rules may conflict. Swimming, crawling, corpse and statue tests are planned after the first publication.</description>
+</ModMetaData>
