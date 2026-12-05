@@ -78,6 +78,15 @@ if ($targetParent.TrimEnd(
 }
 
 $publishedFileIdBackup = $null
+$publishedFileIdHash = $null
+# The distributable ZIP omits Workshop identity; local deployments must restore it.
+# Use the repository identity for a fresh install or to repair a missing local file.
+$repositoryPublishedFileId = Join-Path $projectRoot "About/PublishedFileId.txt"
+if (Test-Path -LiteralPath $repositoryPublishedFileId -PathType Leaf) {
+    $publishedFileIdBackup = Join-Path $extractRoot "PublishedFileId.txt"
+    Copy-Item -LiteralPath $repositoryPublishedFileId -Destination $publishedFileIdBackup
+    $publishedFileIdHash = (Get-FileHash -LiteralPath $publishedFileIdBackup -Algorithm SHA256).Hash
+}
 $backup = $null
 $expectedFiles = @(Get-ChildItem -LiteralPath $extractedMod -Recurse -File | ForEach-Object {
     [PSCustomObject]@{
@@ -102,6 +111,7 @@ if (Test-Path -LiteralPath $target) {
     if (Test-Path -LiteralPath $publishedFileId -PathType Leaf) {
         $publishedFileIdBackup = Join-Path $extractRoot "PublishedFileId.txt"
         Copy-Item -LiteralPath $publishedFileId -Destination $publishedFileIdBackup
+        $publishedFileIdHash = (Get-FileHash -LiteralPath $publishedFileIdBackup -Algorithm SHA256).Hash
     }
 
     $backupRoot = [IO.Path]::GetFullPath((Join-Path $normalizedModsDirectory "../HeadgearRules-test-backups"))
@@ -119,6 +129,10 @@ try {
     if ($publishedFileIdBackup) {
         Copy-Item -LiteralPath $publishedFileIdBackup `
             -Destination (Join-Path $target "About/PublishedFileId.txt")
+        $installedPublishedFileId = Join-Path $target "About/PublishedFileId.txt"
+        if ((Get-FileHash -LiteralPath $installedPublishedFileId -Algorithm SHA256).Hash -ne $publishedFileIdHash) {
+            throw 'Vérification du PublishedFileId déployé échouée.'
+        }
     }
 
     foreach ($expectedFile in $expectedFiles) {

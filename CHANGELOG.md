@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 — 6 décembre 2026
+
+- Respect du masquage temporaire des casques via le prédicat de visibilité du
+  jeu, notamment pendant les baisers de Romance On The Rim : retour au rendu
+  sans casque pour cheveux/barbe, puis reprise des règles après le baiser.
+- Baiser confirmé en jeu ; tests du veto tiers et du vrai patch Romance On The Rim.
+- Conservation de PublishedFileId.txt lors des déploiements locaux, même de test :
+  priorité au fichier installé, repli sur celui du dépôt et vérification SHA-256.
+
 ## 0.1.1 — 29 novembre 2026
 
 - Retour au vanilla quand le rendu désactive vêtements ou casque : bains Dubs

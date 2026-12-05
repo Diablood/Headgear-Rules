@@ -25,6 +25,10 @@ jobs:
       - name: Test visibility rules
         run: dotnet run --project Tests/HeadgearRules.Tests.csproj -c Release
 
+      - name: Test local deployment identity
+        shell: pwsh
+        run: ./Tests/Deployment.ps1
+
       - name: Build release ZIP from committed DLL
         shell: pwsh
         run: ./tools/package.ps1 -NoBuild

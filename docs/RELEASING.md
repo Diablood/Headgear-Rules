@@ -1,10 +1,10 @@
 # Publication et maintenance
 
-Version courante : **0.1.1**, RimWorld **1.7**.
+Version courante : **0.1.2**, RimWorld **1.7**.
 Dépôt GitHub : https://github.com/Diablood/Headgear-Rules.
 Item Workshop : [3848126655](https://steamcommunity.com/sharedfiles/filedetails/?id=3848126655),
 **privé** à la demande de l'utilisateur. Conserver cet item pour les mises à jour.
-Le correctif 0.1.1 comprend commit, push et tag `v0.1.1`, autorisés par
+Le correctif 0.1.2 comprend commit, push et tag `v0.1.2`, autorisés par
 l'utilisateur. Le tag déclenche la GitHub Release ; la visibilité Steam reste privée.
 
 ## Livrables
@@ -23,6 +23,7 @@ l'utilisateur. Le tag déclenche la GitHub Release ; la visibilité Steam reste 
 ./tools/validate.ps1 -RequireAssembly
 dotnet run --project Tests/HeadgearRules.Tests.csproj -c Release
 dotnet run --project Tests/Integration/HeadgearRules.Integration.csproj -c Release
+./Tests/Deployment.ps1
 ./tools/package.ps1 -NoBuild -KeepStaging
 ```
 
@@ -37,14 +38,17 @@ Export Windows reproductible : `./tools/export-preview.ps1`.
 
 ## Paquet et déploiement
 
-ZIP : `artifacts/HeadgearRules-v0.1.1.zip`.
+ZIP : `artifacts/HeadgearRules-v0.1.2.zip`.
 Dossier décompressé : `artifacts/staging/HeadgearRules`.
 Les sources, tests, artwork, paramètres personnels et DLL du jeu/Harmony sont exclus.
 L'archive exclut aussi PublishedFileId pour les nouvelles installations.
 
 Jeu fermé, `./deploy.ps1 -NoBuild -KeepBackup` installe le paquet, conserve la
-version précédente hors de Mods, préserve le PublishedFileId existant et vérifie
-les fichiers par SHA-256. Un déploiement n'est pas une publication Steam.
+version précédente hors de Mods, préserve le PublishedFileId installé ou copie
+celui du dépôt si absent, et vérifie les fichiers par SHA-256, identifiant inclus.
+Cette règle vaut aussi pour les tests locaux : l'identité Workshop permet à la
+copie locale de prendre priorité sur la copie souscrite, sans conflit de doublon.
+Un déploiement n'est pas une publication Steam.
 
 ## Futures publications — sur demande explicite
 

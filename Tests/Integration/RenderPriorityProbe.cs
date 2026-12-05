@@ -1,12 +1,20 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Reflection;
+using HarmonyLib;
 using HeadgearRules;
 using RimWorld;
 using Verse;
 
 internal static class RenderPriorityProbe
 {
+    private static Pawn blockedPawn;
+    private static void TemporaryHeadgearVeto(PawnDrawParms parms, ref bool __result)
+    {
+        if (ReferenceEquals(parms.pawn, blockedPawn)) __result = false;
+    }
+
     internal static int Run()
     {
         const BindingFlags hiddenStatic = BindingFlags.Static | BindingFlags.NonPublic;
@@ -84,6 +92,65 @@ internal static class RenderPriorityProbe
         typeof(Pawn_DraftController).GetField("draftedInt", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(pawn.drafter, false);
         settings.OrderedRules.Reverse();
         Check(Flags() == 1UL, "Undrafted pawn ignores both drafted rules and keeps vanilla hair hiding");
+        first.State = RuleState.Normal;
+        first.HideBeard = true;
+        settings.OrderedRules.Clear();
+        settings.OrderedRules.Add(first);
+        hatDef.apparel.bodyPartGroups = new List<BodyPartGroupDef> { BodyPartGroupDefOf.FullHead };
+        Check(Flags() == 7UL, "Full helmet keeps vanilla eye hiding and configured hair/beard hiding");
+        var allowed = typeof(HeadgearRulesMod).Assembly.GetType("HeadgearRules.GearRendering")
+            .GetMethod("RulesAllowed", hiddenStatic);
+        var bedDraw = PawnDrawParms.Default;
+        bedDraw.pawn = pawn;
+        bedDraw.bed = new Building_Bed { def = new ThingDef { building = new BuildingProperties { bed_showSleeperBody = false } } };
+        Check(!PawnRenderNodeWorker_Apparel_Head.HeadgearVisible(bedDraw), "Vanilla hides helmets in a covered bed");
+        Check((bool)allowed.Invoke(null, new object[] { bedDraw }), "Bed hiding alone still allows explicit bed rules");
+        var target = typeof(PawnRenderNodeWorker_Apparel_Head).GetMethod("HeadgearVisible");
+        var veto = typeof(RenderPriorityProbe).GetMethod(nameof(TemporaryHeadgearVeto), hiddenStatic);
+        var compatibility = new Harmony("diablood.headgearrules.visibility-probe");
+        compatibility.Patch(target, postfix: new HarmonyMethod(veto));
+        try
+        {
+            blockedPawn = pawn;
+            Check(!(bool)allowed.Invoke(null, new object[] { bedDraw }), "External veto still wins when bed rules would normally apply");
+            foreach (var flags in new[] { normalFlags, normalFlags | PawnRenderFlags.Portrait })
+            {
+                Check(Flags(flags) == 0UL, "External headgear veto restores hair, beard and eyes with clothing flags still enabled");
+                Check(Flags(flags, 4UL) == 4UL, "External headgear veto preserves caller restrictions");
+            }
+            blockedPawn = null;
+            Check(Flags() == 7UL, "Ending the temporary veto restores the helmet and hair/beard rules");
+        }
+        finally
+        {
+            blockedPawn = null;
+            compatibility.Unpatch(target, veto);
+        }
+
+        // Exercise the real optional mod patch when installed, without a runtime mod dependency.
+        string game = Environment.GetEnvironmentVariable("RIMWORLD_MANAGED_DIR") ?? @"D:\SteamLibrary\steamapps\common\RimWorld";
+        string romancePath = Environment.GetEnvironmentVariable("ROTR_ASSEMBLY_PATH") ?? Path.GetFullPath(Path.Combine(game,
+            "../../workshop/content/294100/2654432921/1.6/Assemblies/RomanceOnTheRim.dll"));
+        if (File.Exists(romancePath))
+        {
+            var romancePatch = Assembly.LoadFrom(romancePath).GetType("RomanceOnTheRim.HarmonyPatch_HeadgearVisible", true);
+            var hideHelmet = romancePatch.GetMethod("HideHelmet");
+            compatibility.Patch(target, postfix: new HarmonyMethod(hideHelmet));
+            try
+            {
+                romancePatch.GetMethod("Block").Invoke(null, new object[] { pawn });
+                Check(Flags() == 0UL, "Real Romance On The Rim kissing patch restores hair, beard and eyes");
+                Check(Flags(null, 4UL) == 4UL, "Real kissing patch preserves caller restrictions");
+                romancePatch.GetMethod("UnBlock").Invoke(null, new object[] { pawn });
+                Check(Flags() == 7UL, "Ending the real kissing block reapplies helmet rules");
+            }
+            finally
+            {
+                romancePatch.GetMethod("UnBlock").Invoke(null, new object[] { pawn });
+                compatibility.Unpatch(target, hideHelmet);
+            }
+            Console.WriteLine("Romance On The Rim compatibility probe passed against installed mod.");
+        }
         return checks;
     }
 }

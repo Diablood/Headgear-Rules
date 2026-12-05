@@ -1,4 +1,4 @@
-# Validation actuelle — 29 novembre 2026
+# Validation actuelle — 6 décembre 2026
 
 ## Confirmations utilisateur
 
@@ -32,6 +32,62 @@ Ces retours ne constituent pas une validation exhaustive de chaque combinaison,
 de toutes les priorités ou des transitions de contexte.
 
 ## Vérifications automatisées
+
+### Version 0.1.2 — 6 décembre 2026
+
+Reconstruction Release forcée sans avertissement ni erreur, validation avec tag
+attendu `v0.1.2`, 65 assertions de logique et 77 d'intégration réussies (vrai patch
+Romance On The Rim inclus). Les trois scénarios de déploiement et l'exclusion de
+l'identifiant Workshop du ZIP passent également ; ces scénarios sont ajoutés à
+la CI GitHub. Le baiser a été confirmé en jeu par l'utilisateur avant le changement
+des métadonnées de version.
+
+SHA-256 de la DLL 0.1.2 :
+`947262ED71A7D8249CF638985C5FE0FD22BECF3069E7336ADB08A0AC09AF68F4`.
+
+### Correctif local — baiser Romance On The Rim
+
+Signalement du 4 décembre : deux conjoints portent des casques intégraux avec
+cheveux/barbe masqués hors du lit. Pendant le baiser, les casques disparaissent
+mais cheveux et barbe restent masqués. Le code installé de Romance On The Rim
+confirme un postfix sur `HeadgearVisible`, différent du retrait des indicateurs
+utilisé pour le bain/nage. Ses jobs initiateur et destinataire passent par ce
+postfix ; le mod invalide lui-même les graphismes au début et à la fin du baiser.
+
+Le correctif consulte ce prédicat patché avant d'appliquer les règles, en
+neutralisant uniquement le masquage vanilla du lit. Les tests ajoutés couvrent
+un casque intégral, un veto tiers sur carte/portrait, les restrictions de
+l'appelant, la reprise des règles et la priorité du veto sur les règles du lit.
+Une sonde supplémentaire utilise le vrai patch `HideHelmet` et les méthodes
+`Block`/`UnBlock` de Romance On The Rim si son assembly est installé. Son chemin
+peut être fourni via `ROTR_ASSEMBLY_PATH` ; le mod livré n'en dépend pas.
+
+Résultats : build Release sans avertissement ni erreur, validation réussie,
+65 assertions de logique et 77 d'intégration réussies, dont la sonde contre
+l'assembly installé de Romance On The Rim. Ce sont des tests de rendu logique,
+sans lancement du moteur graphique.
+
+Retour utilisateur du 6 décembre : test du baiser validé en jeu.
+
+Parcours de référence : avec les deux conjoints équipés, observer un baiser.
+Cheveux et barbe doivent reprendre le rendu sans casque pendant l'animation,
+puis les casques et leurs masquages doivent revenir. Vérifier également que les
+règles Au lit et le masquage dans l'aperçu restent fonctionnels. Le retour ne
+confirme pas séparément toutes ces régressions.
+
+### Identité Workshop lors des déploiements locaux
+
+Le 6 décembre, l'utilisateur signale avoir ajouté manuellement
+`About/PublishedFileId.txt` dans Mods : sans ce fichier, sa copie locale entre
+en conflit avec la copie Workshop ; avec lui, la copie locale prend priorité.
+Le script conserve l'identifiant installé et, s'il manque, copie celui du dépôt.
+Le fichier déployé est désormais vérifié par SHA-256, même si le ZIP l'exclut.
+
+`./Tests/Deployment.ps1` réussi : trois déploiements réels dans un dossier isolé
+sous `.work`, pour une installation neuve, la conservation exacte d'un identifiant
+installé différent du dépôt, puis la restauration d'un identifiant manquant.
+L'exclusion de l'identifiant du ZIP est également vérifiée. Le dossier Mods réel
+et le fichier ajouté manuellement par l'utilisateur ne sont pas modifiés.
 
 ### Correctif bain et masquage dans l'aperçu
 

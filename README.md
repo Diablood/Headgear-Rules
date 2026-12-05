@@ -13,7 +13,7 @@ actuellement privé à la demande de son auteur. Le dépôt GitHub contient une
 version chargeable ; aucune GitHub Release n'est créée à ce stade.
 
 Mod RimWorld **1.7** par **Diablood**, basé sur RimWorld Mod Starter 1.7.
-Package ID : `diablood.headgearrules`. Version : `0.1.1`.
+Package ID : `diablood.headgearrules`. Version : `0.1.2`.
 
 ## Installation depuis GitHub
 
@@ -62,6 +62,8 @@ avec regroupement des équipements ayant les mêmes réglages par situation.
 Si le rendu masque temporairement les vêtements ou le casque (bain, nage ou
 bouton d'aperçu), les règles laissent le comportement vanilla s'appliquer pour
 ce rendu. Elles reprennent dès que l'équipement est de nouveau affiché.
+Les demandes de masquage transmises par le prédicat de visibilité du jeu sont
+également respectées, notamment pendant les baisers de Romance On The Rim.
 
 Dépendance : **Harmony**, à charger avant le mod. Aucun DLC, Nice Inventory Tab ou
 add-on n'est requis. Les mods qui remplacent le rendu des pions ou la visibilité

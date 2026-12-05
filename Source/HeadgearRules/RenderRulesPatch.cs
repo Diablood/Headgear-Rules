@@ -6,10 +6,15 @@ namespace HeadgearRules
 {
     internal static class GearRendering
     {
-        // Bathing, swimming and preview controls can suppress worn gear for this draw only.
-        // Bed hiding is deliberately handled separately so bed rules remain applicable.
-        internal static bool RulesAllowed(PawnDrawParms parms) => !parms.Statue &&
-            parms.flags.FlagSet(PawnRenderFlags.Clothes) && parms.flags.FlagSet(PawnRenderFlags.Headgear);
+        internal static bool RulesAllowed(PawnDrawParms parms)
+        {
+            if (parms.Statue) return false;
+            // Ignore only vanilla bed hiding, which our bed rules may override.
+            // Consult the game's patched predicate so temporary mod vetoes (e.g. kissing),
+            // clothing flags and portrait preferences also suspend hair/beard rules.
+            parms.bed = null;
+            return PawnRenderNodeWorker_Apparel_Head.HeadgearVisible(parms);
+        }
 
         internal static AppearanceRule RuleFor(Pawn pawn, ThingDef def)
         {

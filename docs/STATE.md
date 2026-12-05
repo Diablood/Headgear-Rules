@@ -1,13 +1,13 @@
-# État du projet — 29 novembre 2026
+# État du projet — 6 décembre 2026
 
 ## Version actuelle
 
-- **Headgear Rules 0.1.1**, RimWorld **1.7**, .NET 10, auteur Diablood.
+- **Headgear Rules 0.1.2**, RimWorld **1.7**, .NET 10, auteur Diablood.
 - Package ID durable : `diablood.headgearrules`.
 - Dépôt : https://github.com/Diablood/Headgear-Rules, branche principale `main`.
 - Item Workshop **3848126655**, maintenu **privé** à la demande de l'utilisateur.
   `About/PublishedFileId.txt` est versionné pour conserver cette identité.
-- Correctif 0.1.1 : commit, push et nouveau tag `v0.1.1` autorisés par l'utilisateur.
+- Correctif 0.1.2 : commit, push et nouveau tag `v0.1.2` autorisés par l'utilisateur.
   Le workflow du tag crée automatiquement la GitHub Release et son ZIP.
   Aucun changement de visibilité Workshop autorisé ou effectué.
 
@@ -30,6 +30,23 @@ Preview. Les trois patches de visibilité respectent ces indicateurs ; les règl
 Au lit restent applicables quand les indicateurs sont présents. Aucun patch ni
 dépendance spécifique à ces mods n'est ajouté. Le moteur invalide déjà son cache
 lorsque les indicateurs changent.
+
+Correctif du 4 décembre, livré en 0.1.2 : la suspension consulte désormais le prédicat
+`HeadgearVisible` du jeu, y compris ses patches tiers, en neutralisant uniquement
+le masquage vanilla du lit. Romance On The Rim masque les casques pendant le
+baiser via ce prédicat sans modifier les indicateurs de vêtements. Les règles
+cheveux/barbe sont donc suspendues pendant ce masquage puis reprises à sa fin.
+Pas de dépendance ajoutée à Romance On The Rim.
+Build et validation réussis, 65 assertions de logique et 77 d'intégration
+réussies, dont une sonde contre le vrai patch installé de Romance On The Rim.
+Correctif déployé dans `Mods/HeadgearRules`, neuf fichiers vérifiés par SHA-256.
+Préparation de la publication GitHub 0.1.2 autorisée le 6 décembre ; mise à jour
+Workshop laissée à l'utilisateur.
+Le 6 décembre, l'utilisateur confirme le test du baiser OK en jeu.
+La 0.1.2 reconstruite est installée dans Mods, DLL vérifiée par SHA-256 et
+PublishedFileId ajouté manuellement conservé à l'identique. La précédente
+installation est sauvegardée hors de Mods. Les tests de déploiement sont
+également exécutés par la CI GitHub.
 
 ## Validation
 
@@ -61,8 +78,12 @@ correctif et confirmé OK par l'utilisateur. Nice Inventory Tab n'est pas une d�
   absente, invalide ou d'au moins 1 000 000 octets.
 - Descriptions Steam FR/EN sous `release`. Scripts de build, validation, paquet et
   déploiement ; neuf fichiers runtime (dix avec l'identifiant Workshop installé).
-- L'archive exclut le PublishedFileId pour les installations neuves ; le déploiement
-  conserve celui d'une installation existante. Aucun assembly du jeu/Harmony redistribué.
+- L'archive exclut le PublishedFileId pour la distribution ; chaque déploiement
+  local, même de test, conserve le fichier installé ou utilise celui du dépôt
+  s'il manque. Son contenu est vérifié par SHA-256. L'utilisateur a ajouté le
+  fichier manuellement dans Mods après le dernier test ; ne pas le remplacer.
+  Cette identité permet à sa copie locale de prendre priorité sur sa copie Workshop.
+  Aucun assembly du jeu/Harmony redistribué.
 - Tests d'intégration : Scribe réel, migration, persistance, visibilité et calcul
   de rendu après réordonnancement. Pas de moteur graphique lancé par la sonde.
 - Dossiers `artifacts` et `.work` ignorés : sauvegardes, journaux et paramètres
